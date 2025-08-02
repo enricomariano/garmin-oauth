@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Garmin OAuth Redirect</title>
+    <style>
+        body { font-family: Arial; text-align: center; margin-top: 50px; }
+        .success { color: green; }
+        .error { color: red; }
+    </style>
+</head>
+<body>
+    <div id="message">
+        <p>Elaborazione in corso...</p>
+    </div>
+
+    <script>
+        // Estrae i parametri OAuth dall'URL
+        const urlParams = new URLSearchParams(window.location.search);
+        const token = urlParams.get('oauth_token');
+        const verifier = urlParams.get('oauth_verifier');
+
+        if (token && verifier) {
+            // Invia i dati al tuo backend (o salvali localmente)
+            fetch(`https://tuo-backend.com/auth?token=${token}&verifier=${verifier}`)
+                .then(response => {
+                    document.getElementById('message').innerHTML = 
+                        '<p class="success">Autenticazione completata! Puoi chiudere questa finestra.</p>';
+                })
+                .catch(error => {
+                    document.getElementById('message').innerHTML = 
+                        '<p class="error">Errore durante l\'autenticazione.</p>';
+                });
+        } else {
+            document.getElementById('message').innerHTML = 
+                '<p class="error">Parametri OAuth mancanti nell\'URL.</p>';
+        }
+    </script>
+</body>
+</html>
